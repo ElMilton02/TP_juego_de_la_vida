@@ -1,0 +1,11 @@
+# Archivos compilados
+/bin/
+/out/
+/build/
+
+# Archivos temporales
+*.class
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
