@@ -1,0 +1,94 @@
+package inicializacion;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+import modelo.Tablero;
+import modelo.EstadoViva;
+
+public class CargadorTablero {
+
+    public Tablero cargar(String ruta) throws IOException {
+
+        BufferedReader lector = new BufferedReader(
+                new FileReader(ruta)
+        );
+
+        try {
+
+            // Leemos la primera linea: filas y columnas
+            String primeraLinea = lector.readLine();
+
+            if (primeraLinea == null) {
+                throw new IOException("El archivo esta vacio.");
+            }
+
+            String[] dimensiones = primeraLinea.trim().split("\\s+");
+
+            if (dimensiones.length != 2) {
+                throw new IOException("Las dimensiones deben indicar filas y columnas.");
+            }
+
+            int filas;
+            int columnas;
+
+            try {
+                filas = Integer.parseInt(dimensiones[0]);
+                columnas = Integer.parseInt(dimensiones[1]);
+
+            } catch (NumberFormatException e) {
+                throw new IOException("Las dimensiones deben ser numeros enteros.");
+            }
+
+            if (filas <= 0 || columnas <= 0) {
+                throw new IOException("Las dimensiones deben ser mayores que cero.");
+            }
+
+            // Creamos el tablero con las dimensiones leidas
+            Tablero tablero = new Tablero(filas, columnas);
+
+            // Leemos el contenido de cada fila
+            for (int i = 0; i < filas; i++) {
+
+                String linea = lector.readLine();
+
+                if (linea == null) {
+                    throw new IOException("El archivo tiene menos filas de las indicadas.");
+                }
+
+                if (linea.length() != columnas) {
+                    throw new IOException("La fila " + (i + 1)
+                            + " no tiene la cantidad correcta de columnas.");
+                }
+
+                // Recorremos los caracteres de la fila
+                for (int j = 0; j < columnas; j++) {
+
+                    char caracter = linea.charAt(j);
+
+                    if (caracter == 'X' || caracter == 'x') {
+
+                        tablero.getCelda(i, j)
+                                .cambiarEstado(new EstadoViva());
+
+                    } else if (caracter != '.') {
+
+                        throw new IOException("Caracter invalido en la fila "
+                                + (i + 1) + ", columna " + (j + 1));
+                    }
+                }
+            }
+
+            // Comprobamos que no haya contenido adicional
+            if (lector.readLine() != null) {
+                throw new IOException("El archivo contiene filas adicionales.");
+            }
+
+            return tablero;
+
+        } finally {
+            lector.close();
+        }
+    }
+}
