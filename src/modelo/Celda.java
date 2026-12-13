@@ -19,4 +19,8 @@ public class Celda {
     public EstadoCelda calcularSiguienteEstado(int vecinosVivos) {
         return estado.siguienteEstado(vecinosVivos);
     }
+
+    public boolean cambioEstado(EstadoCelda siguienteEstado) {
+        return !estado.getClass().equals(siguienteEstado.getClass());
+    }
 }

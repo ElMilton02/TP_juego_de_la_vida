@@ -4,6 +4,8 @@ package presentacion;
 import java.util.Random;
 import java.util.Scanner;
 import java.io.IOException;
+import java.io.File;
+import java.util.ArrayList;
 
 import modelo.Tablero;
 import modelo.EstadoViva;
@@ -64,8 +66,9 @@ public class InterfazConsola {
                     System.out.println("\nTablero creado correctamente.");
                     mostrarTablero(juego.getTablero());
 
-                } else {
+                    menuEjecucion(juego);
 
+                } else {
                     System.out.println("Los valores ingresados no son validos.");
                 }
 
@@ -74,8 +77,11 @@ public class InterfazConsola {
                 juego = cargarTablero();
 
                 if (juego != null) {
+
                     System.out.println("\nTablero cargado correctamente.");
                     mostrarTablero(juego.getTablero());
+
+                    menuEjecucion(juego);
                 }
 
             } else if (opcion == 3) {
@@ -92,38 +98,64 @@ public class InterfazConsola {
     private JuegoVida cargarTablero() {
 
         System.out.println("\n========== CARGAR TABLERO ==========");
-        System.out.println("1. tablero1.txt");
-        System.out.println("2. tablero2.txt");
-        System.out.println("3. tablero3.txt");
-        System.out.println("4. Volver");
+
+        File carpeta = new File("ejemplos");
+
+        if (!carpeta.exists() || !carpeta.isDirectory()) {
+            System.out.println("No se encontro la carpeta ejemplos.");
+            return null;
+        }
+
+        File[] archivos = carpeta.listFiles();
+
+        if (archivos == null) {
+            System.out.println("No se pudieron leer los archivos de la carpeta.");
+            return null;
+        }
+
+        ArrayList<File> archivosDisponibles = new ArrayList<>();
+
+        for (int i = 0; i < archivos.length; i++) {
+
+            if (archivos[i].isFile()
+                    && archivos[i].getName().toLowerCase().endsWith(".txt")) {
+
+                archivosDisponibles.add(archivos[i]);
+            }
+        }
+
+        if (archivosDisponibles.isEmpty()) {
+            System.out.println("No hay archivos .txt disponibles.");
+            return null;
+        }
+
+        for (int i = 0; i < archivosDisponibles.size(); i++) {
+
+            System.out.println((i + 1) + ". "
+                    + archivosDisponibles.get(i).getName());
+        }
+
+        System.out.println("0. Volver");
         System.out.print("Seleccione un archivo: ");
 
         int opcion = teclado.nextInt();
 
-        String ruta = null;
-
-        if (opcion == 1) {
-            ruta = "ejemplos/tablero1.txt";
-
-        } else if (opcion == 2) {
-            ruta = "ejemplos/tablero2.txt";
-
-        } else if (opcion == 3) {
-            ruta = "ejemplos/tablero3.txt";
-
-        } else if (opcion == 4) {
+        if (opcion == 0) {
             return null;
+        }
 
-        } else {
+        if (opcion < 1 || opcion > archivosDisponibles.size()) {
             System.out.println("Opcion incorrecta.");
             return null;
         }
+
+        File archivoSeleccionado = archivosDisponibles.get(opcion - 1);
 
         CargadorTablero cargador = new CargadorTablero();
 
         try {
 
-            Tablero tablero = cargador.cargar(ruta);
+            Tablero tablero = cargador.cargar(archivoSeleccionado.getPath());
 
             return new JuegoVida(
                     tablero,
@@ -149,7 +181,6 @@ public class InterfazConsola {
                 int numero = aleatorio.nextInt(100);
 
                 if (numero < porcentaje) {
-
                     tablero.getCelda(i, j)
                             .cambiarEstado(new EstadoViva());
                 }
@@ -177,4 +208,118 @@ public class InterfazConsola {
             System.out.println();
         }
     }
+
+    private void menuEjecucion(JuegoVida juego) {
+
+        int opcion = 0;
+
+        while (opcion != 3) {
+
+            System.out.println("\n========== EJECUTAR SIMULACION ==========");
+            System.out.println("1. Ejecutar N generaciones");
+            System.out.println("2. Ejecutar indefinidamente");
+            System.out.println("3. Volver al menu principal");
+            System.out.print("Seleccione una opcion: ");
+
+            opcion = teclado.nextInt();
+
+            if (opcion == 1) {
+
+                ejecutarGeneraciones(juego);
+
+            } else if (opcion == 2) {
+
+                ejecutarIndefinidamente(juego);
+
+            } else if (opcion == 3) {
+
+                System.out.println("Volviendo al menu principal...");
+
+            } else {
+
+                System.out.println("Opcion incorrecta.");
+            }
+        }
+    }
+
+    private void ejecutarGeneraciones(JuegoVida juego) {
+
+        System.out.print("Cantidad de generaciones: ");
+        int cantidad = teclado.nextInt();
+
+        if (cantidad <= 0) {
+            System.out.println("La cantidad debe ser mayor que cero.");
+            return;
+        }
+
+        for (int i = 1; i <= cantidad; i++) {
+
+            boolean huboCambios = juego.avanzarGeneracion();
+
+            System.out.println("\nGeneracion " + i + ":");
+
+            mostrarTablero(juego.getTablero());
+
+            if (!huboCambios) {
+
+                System.out.println(
+                        "\nLa simulacion se detuvo porque el tablero no presenta cambios."
+                );
+
+                break;
+            }
+        }
+
+        System.out.println("\nFin de la simulacion.");
+    }
+
+    private void ejecutarIndefinidamente(JuegoVida juego) {
+
+        System.out.print("Intervalo entre generaciones (milisegundos): ");
+        int intervalo = teclado.nextInt();
+
+        if (intervalo <= 0) {
+            System.out.println("El intervalo debe ser mayor que cero.");
+            return;
+        }
+
+        int generacion = 0;
+        boolean continuar = true;
+
+        while (continuar) {
+
+            generacion++;
+
+            boolean huboCambios = juego.avanzarGeneracion();
+
+            System.out.println("\nGeneracion " + generacion + ":");
+            mostrarTablero(juego.getTablero());
+
+            if (!huboCambios) {
+
+                System.out.println(
+                        "\nLa simulacion se detuvo porque el tablero no presenta cambios."
+                );
+
+                continuar = false;
+
+            } else {
+
+                try {
+
+                    Thread.sleep(intervalo);
+
+                } catch (InterruptedException e) {
+
+                    System.out.println("\nLa simulacion fue interrumpida.");
+
+                    Thread.currentThread().interrupt();
+                    continuar = false;
+                }
+            }
+        }
+
+        System.out.println("\nFin de la simulacion.");
+    }
+
 }
