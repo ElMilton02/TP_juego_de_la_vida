@@ -11,8 +11,19 @@ public class EstadoViva implements EstadoCelda {
 
         return new EstadoViva();
     }
+
     @Override
     public boolean estaViva() {
         return true;
+    }
+
+    @Override
+    public boolean puedeEnfermarse() {
+        return true;
+    }
+
+    @Override
+    public char obtenerSimbolo() {
+        return 'O';
     }
 }

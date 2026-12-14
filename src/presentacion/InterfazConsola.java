@@ -1,4 +1,3 @@
-
 package presentacion;
 
 import java.util.Random;
@@ -8,6 +7,7 @@ import java.io.File;
 import java.util.ArrayList;
 
 import modelo.Tablero;
+import modificadores.ModificadorEnfermedad;
 import modelo.EstadoViva;
 import juego.JuegoVida;
 import vecindario.VecindarioSociable;
@@ -54,18 +54,13 @@ public class InterfazConsola {
                 if (filas > 0 && columnas > 0
                         && porcentaje >= 0 && porcentaje <= 100) {
 
-                    Tablero tablero = crearTableroAleatorio(
-                            filas, columnas, porcentaje
-                    );
+                    Tablero tablero = crearTableroAleatorio(filas, columnas, porcentaje);
 
-                    juego = new JuegoVida(
-                            tablero,
-                            new VecindarioSociable()
-                    );
+                    juego = new JuegoVida(tablero, new VecindarioSociable());
 
                     System.out.println("\nTablero creado correctamente.");
                     mostrarTablero(juego.getTablero());
-
+                    configurarModificadores(juego);
                     menuEjecucion(juego);
 
                 } else {
@@ -80,7 +75,7 @@ public class InterfazConsola {
 
                     System.out.println("\nTablero cargado correctamente.");
                     mostrarTablero(juego.getTablero());
-
+                    configurarModificadores(juego);
                     menuEjecucion(juego);
                 }
 
@@ -117,9 +112,7 @@ public class InterfazConsola {
 
         for (int i = 0; i < archivos.length; i++) {
 
-            if (archivos[i].isFile()
-                    && archivos[i].getName().toLowerCase().endsWith(".txt")) {
-
+            if (archivos[i].isFile() && archivos[i].getName().toLowerCase().endsWith(".txt")) {
                 archivosDisponibles.add(archivos[i]);
             }
         }
@@ -130,9 +123,7 @@ public class InterfazConsola {
         }
 
         for (int i = 0; i < archivosDisponibles.size(); i++) {
-
-            System.out.println((i + 1) + ". "
-                    + archivosDisponibles.get(i).getName());
+            System.out.println((i + 1) + ". " + archivosDisponibles.get(i).getName());
         }
 
         System.out.println("0. Volver");
@@ -198,11 +189,11 @@ public class InterfazConsola {
 
             for (int j = 0; j < tablero.getColumnas(); j++) {
 
-                if (tablero.getCelda(i, j).getEstado().estaViva()) {
-                    System.out.print("O ");
-                } else {
-                    System.out.print(". ");
-                }
+                char simbolo = tablero.getCelda(i, j)
+                        .getEstado()
+                        .obtenerSimbolo();
+
+                System.out.print(simbolo + " ");
             }
 
             System.out.println();
@@ -271,6 +262,24 @@ public class InterfazConsola {
         }
 
         System.out.println("\nFin de la simulacion.");
+    }
+
+    private void configurarModificadores(JuegoVida juego) {
+
+        System.out.println("\n--- MODIFICADORES ---");
+        System.out.println("1. Activar enfermedad");
+        System.out.println("0. Continuar sin modificadores");
+        System.out.print("Seleccione una opcion: ");
+
+        int opcion = teclado.nextInt();
+
+        if (opcion == 1) {
+            juego.agregarModificador(new ModificadorEnfermedad());
+            System.out.println("Modificador de enfermedad activado.");
+
+        } else {
+            System.out.println("Continuando sin modificadores.");
+        }
     }
 
     private void ejecutarIndefinidamente(JuegoVida juego) {

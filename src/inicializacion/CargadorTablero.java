@@ -6,6 +6,8 @@ import java.io.IOException;
 
 import modelo.Tablero;
 import modelo.EstadoViva;
+import modelo.EstadoEnferma;
+import modelo.EstadoLatente;
 
 public class CargadorTablero {
 
@@ -67,10 +69,20 @@ public class CargadorTablero {
 
                     char caracter = linea.charAt(j);
 
-                    if (caracter == 'X' || caracter == 'x') {
+                    if (caracter == 'O' || caracter == 'o') {
 
                         tablero.getCelda(i, j)
                                 .cambiarEstado(new EstadoViva());
+
+                    } else if (caracter == 'E' || caracter == 'e') {
+
+                        tablero.getCelda(i, j)
+                                .cambiarEstado(new EstadoEnferma());
+
+                    } else if (caracter == 'L' || caracter == 'l') {
+
+                        tablero.getCelda(i, j)
+                                .cambiarEstado(new EstadoLatente());
 
                     } else if (caracter != '.') {
 

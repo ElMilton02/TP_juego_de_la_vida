@@ -1,11 +1,52 @@
+
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+
+import modelo.Tablero;
+import vecindario.VecindarioSociable;
+import juego.JuegoVida;
 import presentacion.InterfazConsola;
+import presentacion.InterfazGrafica;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        InterfazConsola interfaz = new InterfazConsola();
+        String[] opciones = {
+            "Consola",
+            "Interfaz grafica",
+            "Salir"
+        };
 
-        interfaz.iniciar();
+        int opcion = JOptionPane.showOptionDialog(
+                null,
+                "¿Como desea ejecutar el Juego de la Vida?",
+                "Juego de la Vida",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opciones,
+                opciones[0]
+        );
+
+        if (opcion == 0) {
+
+            InterfazConsola interfaz = new InterfazConsola();
+            interfaz.iniciar();
+
+        } else if (opcion == 1) {
+
+            // Creamos un tablero temporal para iniciar la GUI.
+            Tablero tablero = new Tablero(1, 1);
+
+            JuegoVida juego = new JuegoVida(
+                    tablero,
+                    new VecindarioSociable()
+            );
+
+            SwingUtilities.invokeLater(() -> {
+                new InterfazGrafica(juego);
+            });
+        }
     }
 }

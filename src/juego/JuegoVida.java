@@ -1,42 +1,98 @@
-
 package juego;
 
+import java.util.ArrayList;
+
 import modelo.Tablero;
+import modelo.Celda;
 import modelo.EstadoCelda;
 import vecindario.Vecindario;
+import modificadores.Modificador;
 
 public class JuegoVida {
 
     private Tablero tablero;
     private Vecindario vecindario;
+    private ArrayList<Modificador> modificadores;
 
     public JuegoVida(Tablero tablero, Vecindario vecindario) {
         this.tablero = tablero;
         this.vecindario = vecindario;
+        this.modificadores = new ArrayList<>();
+    }
+
+    public void agregarModificador(Modificador modificador) {
+        modificadores.add(modificador);
     }
 
     public boolean avanzarGeneracion() {
 
-        EstadoCelda[][] siguientesEstados = tablero.calcularSiguienteGeneracion(vecindario);
+        EstadoCelda[][] siguientesEstados =
+                new EstadoCelda[tablero.getFilas()][tablero.getColumnas()];
 
-        boolean huboCambios = false;
-
-        // Comparamos cada celda con su siguiente estado
+        // Primero calculamos todos los estados siguientes.
         for (int i = 0; i < tablero.getFilas(); i++) {
 
             for (int j = 0; j < tablero.getColumnas(); j++) {
 
-                if (tablero.getCelda(i, j).cambioEstado(siguientesEstados[i][j])) {
+                Celda celda = tablero.getCelda(i, j);
+
+                int vecinosVivos =
+                        vecindario.contarVecinosVivos(tablero, i, j);
+
+                EstadoCelda siguienteEstado =
+                        celda.calcularSiguienteEstado(vecinosVivos);
+
+                // Aplicamos los modificadores.
+                for (int k = 0; k < modificadores.size(); k++) {
+
+                    siguienteEstado = modificadores.get(k).aplicar(
+                            celda.getEstado(),
+                            siguienteEstado,
+                            vecinosVivos
+                    );
+                }
+
+                siguientesEstados[i][j] = siguienteEstado;
+            }
+        }
+
+        // Comprobamos si hubo cambios.
+        boolean huboCambios = false;
+
+        for (int i = 0; i < tablero.getFilas(); i++) {
+
+            for (int j = 0; j < tablero.getColumnas(); j++) {
+
+                if (tablero.getCelda(i, j).cambioEstado(
+                        siguientesEstados[i][j])) {
 
                     huboCambios = true;
                 }
             }
         }
 
-        // Aplicamos la siguiente generacion
+        // Aplicamos todos los estados al tablero.
         tablero.aplicarSiguienteGeneracion(siguientesEstados);
 
-        return huboCambios;
+        return huboCambios || (!modificadores.isEmpty() && hayCeldasQuePuedenEnfermarse());
+    }
+
+    private boolean hayCeldasQuePuedenEnfermarse() {
+
+        for (int i = 0; i < tablero.getFilas(); i++) {
+
+            for (int j = 0; j < tablero.getColumnas(); j++) {
+
+                if (tablero.getCelda(i, j)
+                        .getEstado()
+                        .puedeEnfermarse()) {
+
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public Tablero getTablero() {
