@@ -1,5 +1,12 @@
 package modelo;
 
+/**
+ * Representa una celda individual del tablero.
+ *
+ * Cada celda mantiene su estado actual (viva, enferma, latente, etc.)
+ * y delega en dicho estado el cálculo del estado que tendrá en la
+ * siguiente generación.
+ */
 public class Celda {
 
     private EstadoCelda estado;

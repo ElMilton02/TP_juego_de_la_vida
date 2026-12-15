@@ -8,6 +8,15 @@ import juego.JuegoVida;
 import presentacion.InterfazConsola;
 import presentacion.InterfazGrafica;
 
+/**
+ * Punto de entrada del programa.
+ *
+ * Al ejecutarse, muestra un diálogo para que el usuario elija entre
+ * dos modos de ejecución del Juego de la Vida:
+ *   - Consola: ejecución por línea de comandos.
+ *   - Interfaz gráfica: ventana Swing con el tablero.
+ * También permite salir sin iniciar nada.
+ */
 public class Main {
 
     public static void main(String[] args) {

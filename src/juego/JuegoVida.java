@@ -8,6 +8,13 @@ import modelo.EstadoCelda;
 import vecindario.Vecindario;
 import modificadores.Modificador;
 
+/**
+ * Clase que coordina la simulación del juego de la vida.
+ *
+ * Mantiene el tablero actual, la forma de contar vecinos (Vecindario)
+ * y una lista de modificadores opcionales que pueden alterar el estado
+ * siguiente de cada celda (por ejemplo, propagación de enfermedades).
+ */
 public class JuegoVida {
 
     private Tablero tablero;

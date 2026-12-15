@@ -2,6 +2,14 @@ package modelo;
 
 import vecindario.Vecindario;
 
+/**
+ * Representa el tablero del juego de la vida.
+ *
+ * El tablero es una matriz de celdas de tamaño fijo (filas x columnas).
+ * Todas las celdas se crean inicialmente en estado muerto.
+ * La clase ofrece operaciones para consultar dimensiones y celdas,
+ * así como para calcular y aplicar una nueva generación completa.
+ */
 public class Tablero {
 
     private Celda[][] celdas;

@@ -2,6 +2,14 @@ package vecindario;
 
 import modelo.Tablero;
 
+/**
+ * Implementación de Vecindario que considera los 8 vecinos inmediatos
+ * de una celda (vecindario de Moore): las celdas adyacentes en
+ * horizontal, vertical y diagonal.
+ *
+ * Los vecinos que caen fuera de los límites del tablero se ignoran,
+ * de modo que las celdas de los bordes y esquinas tienen menos vecinos.
+ */
 public class VecindarioSociable implements Vecindario {
 
     @Override

@@ -1,5 +1,12 @@
 package modelo;
 
+/**
+ * Estado que representa una celda enferma.
+ *
+ * Una celda enferma se considera viva, pero no puede volver a
+ * enfermarse (ya lo está) y, en la siguiente generación, pasa a
+ * estar muerta.
+ */
 public class EstadoEnferma implements EstadoCelda {
 
     @Override

@@ -5,6 +5,15 @@ import java.util.Random;
 import modelo.EstadoCelda;
 import modelo.EstadoEnferma;
 
+/**
+ * Modificador que introduce la posibilidad de que una celda viva
+ * contraiga una enfermedad.
+ *
+ * Se aplica sobre el estado propuesto por las reglas base: si la
+ * celda era viva y iba a seguir siendo susceptible de enfermarse
+ * (es decir, habría sobrevivido), existe una probabilidad del 25%
+ * de que pase a estar enferma en lugar de continuar viva.
+ */
 public class ModificadorEnfermedad implements Modificador {
 
     private Random aleatorio;

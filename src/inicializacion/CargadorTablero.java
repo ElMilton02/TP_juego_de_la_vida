@@ -9,6 +9,19 @@ import modelo.EstadoViva;
 import modelo.EstadoEnferma;
 import modelo.EstadoLatente;
 
+/**
+ * Clase encargada de leer un archivo de texto y construir a partir de él
+ * un objeto Tablero con las celdas en su estado correspondiente.
+ *
+ * Formato esperado del archivo:
+ *   - Primera línea: "<filas> <columnas>"
+ *   - Siguientes "filas" líneas: una cadena de "columnas" caracteres,
+ *     donde cada carácter representa el estado inicial de una celda:
+ *       'O'/'o' -> Viva
+ *       'E'/'e' -> Enferma
+ *       'L'/'l' -> Latente
+ *       '.'     -> (celda sin estado / vacía)
+ */
 public class CargadorTablero {
 
     public Tablero cargar(String ruta) throws IOException {

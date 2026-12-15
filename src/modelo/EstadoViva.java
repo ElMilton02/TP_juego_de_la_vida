@@ -1,5 +1,12 @@
 package modelo;
 
+/**
+ * Estado que representa una celda viva.
+ *
+ * Una celda viva se considera viva, puede enfermarse y su transición
+ * sigue la regla clásica de supervivencia del juego de la vida:
+ * sobrevive si tiene 2 o 3 vecinos vivos; en caso contrario, muere.
+ */
 public class EstadoViva implements EstadoCelda {
 
     @Override
